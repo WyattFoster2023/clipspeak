@@ -123,6 +123,13 @@ class CliTests(unittest.TestCase):
         args = cs.build_parser().parse_args(["speak", "-v", "bm_george", "--print"])
         self.assertEqual(args.voice, "bm_george")
 
+    def test_clean_shorthand_after_config(self):
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cs.main(["--config", "/nonexistent", "clean", "-t", "Hello [1] world."])
+        self.assertEqual((rc, buf.getvalue().strip()), (0, "Hello world."))
+
     def test_request_body(self):
         cfg = cs.load_config(Path("/nonexistent"))
         body = cs.build_request(cfg, "hi", "af_heart")
@@ -131,8 +138,8 @@ class CliTests(unittest.TestCase):
         self.assertTrue(body["normalization_options"]["unit_normalization"])
 
     def test_api_url(self):
-        self.assertEqual(cs.api_url({"url": "http://kokoro.vpn"}, "audio/speech"),
-                         "http://kokoro.vpn/v1/audio/speech")
+        self.assertEqual(cs.api_url({"url": "http://tts.lan"}, "audio/speech"),
+                         "http://tts.lan/v1/audio/speech")
         self.assertEqual(cs.api_url({"url": "http://x:8880/v1/"}, "audio/voices"),
                          "http://x:8880/v1/audio/voices")
 

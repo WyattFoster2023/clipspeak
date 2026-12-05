@@ -899,7 +899,7 @@ def cmd_speak(args: argparse.Namespace) -> int:
 
 # --------------------------------------------------------------------------- cli
 
-COMMANDS = {"speak", "stop", "pause", "status", "voices", "key", "clean"}
+COMMANDS = {"speak", "stop", "pause", "status", "voices", "key"}
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -922,7 +922,7 @@ def build_parser() -> argparse.ArgumentParser:
     src.add_argument("-p", "--primary", action="store_true", help="use the primary selection (highlighted text)")
     sp.add_argument("-v", "--voice", help="voice id, alias, or blend like 'af_bella(2)+af_sky(1)'")
     sp.add_argument("-s", "--speed", type=float, help="0.25 to 4.0")
-    sp.add_argument("--url", help="server base URL, e.g. http://kokoro.vpn/v1")
+    sp.add_argument("--url", help="server base URL, e.g. http://tts.lan:8880/v1")
     sp.add_argument("--model")
     sp.add_argument("--lang", help="language code override (Kokoro: a, b, e, f, h, i, j, p, z)")
     sp.add_argument("--volume", type=float, help="server-side volume multiplier")
@@ -968,13 +968,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] == "clean":  # shorthand for: speak --print
-        argv = ["speak", "--print", *argv[1:]]
-    # global options may come first; insert the default command after them
+    # global options may come first; the command (default: speak) goes after them
     i = 0
-    while i < len(argv) and argv[i] in ("--config",):
-        i += 2
-    if i >= len(argv) or (argv[i] not in COMMANDS and argv[i] not in ("-h", "--help", "--version")):
+    while i < len(argv) and (argv[i] == "--config" or argv[i].startswith("--config=")):
+        i += 1 if "=" in argv[i] else 2
+    if i < len(argv) and argv[i] == "clean":  # shorthand for: speak --print
+        argv[i:i + 1] = ["speak", "--print"]
+    elif i >= len(argv) or (argv[i] not in COMMANDS and argv[i] not in ("-h", "--help", "--version")):
         argv.insert(i, "speak")
     args = build_parser().parse_args(argv)
     try:
