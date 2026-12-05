@@ -1,0 +1,29 @@
+# Maintainer: Wyatt Foster <wyattfosteredu@gmail.com>
+pkgname=clipspeak
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Clean clipboard text and read it aloud through an OpenAI-compatible TTS server (Kokoro-FastAPI)'
+arch=('any')
+url='https://github.com/WyattFoster2023/clipspeak'
+license=('MIT')
+depends=('python' 'wl-clipboard')
+makedepends=('git')
+optdepends=('pipewire-audio: lowest-latency playback through pw-cat (default player)'
+            'mpv: alternative player'
+            'libpulse: pacat player'
+            'libnotify: desktop notifications'
+            'python-ftfy: more thorough repair of broken Unicode')
+source=("$pkgname::git+$url.git#tag=v$pkgver")
+sha256sums=('SKIP')
+
+check() {
+  cd "$pkgname"
+  python -m unittest discover -s tests
+}
+
+package() {
+  cd "$pkgname"
+  install -Dm755 clipspeak.py "$pkgdir/usr/bin/clipspeak"
+  install -Dm644 config.example.toml README.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+}

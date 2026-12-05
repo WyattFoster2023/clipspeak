@@ -1,0 +1,50 @@
+# clipspeak config: ~/.config/clipspeak/config.toml
+# Every key is optional. Command-line flags override these; CLIPSPEAK_URL, CLIPSPEAK_VOICE,
+# CLIPSPEAK_MODEL and CLIPSPEAK_PLAYER override them too.
+
+url = "http://kokoro.vpn/v1"     # "/v1" is added if missing
+model = "kokoro"
+voice = "af_heart"               # an id from `clipspeak voices`, an alias below, or "af_bella(2)+af_sky(1)"
+speed = 1.0                      # 0.25 to 4.0
+# lang = "a"                     # force a language code (a = US English, b = UK English, ...)
+# volume = 1.0                   # server-side gain
+
+player = "auto"                  # auto (pw-cat, then mpv, then pacat), or a command that reads
+                                 # raw s16le / 24 kHz / mono audio on stdin
+fast_start = true                # send the first sentence on its own so audio starts sooner
+prebuffer = 0.0                  # seconds of audio to hold back before playing (0 = play at once)
+notify = true                    # desktop notification with a preview when reading starts
+timeout = 30.0
+
+# API key. Leave all of these unset for a server without auth. Order of precedence:
+# --api-key, $CLIPSPEAK_API_KEY / $OPENAI_API_KEY, api_key, api_key_cmd, api_key_file,
+# then the file written by `clipspeak key set` (~/.local/share/clipspeak/api-key).
+# api_key_cmd = "secret-tool lookup service clipspeak"
+# api_key_file = "~/.config/some/other/key"
+
+[voices]                         # aliases for -v
+# narrator = "bm_george"
+# calm = "af_heart(2)+af_bella(1)"
+
+[server.normalization_options]   # Kokoro-FastAPI text normalization (server side)
+unit_normalization = true        # 10KB -> ten kilobytes
+remove_emoji = true
+# url_normalization = true
+# caps_normalization = true
+
+[clean]                          # client-side cleanup before sending
+# enabled = true
+# urls = "drop"                  # drop | domain ("link to example.com") | keep
+# footnotes = true               # [1], [citation needed], superscript marks
+# markdown = true                # **bold**, [text](url), # headings, > quotes, tables
+# boilerplate = true             # Share, Advertisement, "5 min read", photo credits, bylines...
+# join_lines = true              # rejoin hard-wrapped lines and words split with a hyphen
+# headings = "pause"             # short unpunctuated lines: pause (add a full stop) | keep | drop
+# drop_short = 2                 # drop unpunctuated lines with fewer words than this (0 = off)
+# abbreviations = true           # e.g. / i.e. / etc. / vs. read as words
+# max_chars = 0                  # 0 = read everything
+# drop_lines = ["^sponsored by", "^this article was"]   # extra full-line regexes to drop
+
+[clean.replace]                  # regex -> replacement, applied last (pronunciation fixes)
+# '\bk3s\b' = "k three s"
+# '\bnginx\b' = "engine x"

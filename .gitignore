@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+packaging/src/
+packaging/pkg/
+packaging/clipspeak/
+packaging/*.pkg.tar*
+*.wav
