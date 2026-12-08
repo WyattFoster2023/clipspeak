@@ -1,6 +1,6 @@
 pkgbase = clipspeak
 	pkgdesc = Clean clipboard text and read it aloud through an OpenAI-compatible TTS server (Kokoro-FastAPI)
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/WyattFoster2023/clipspeak
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = clipspeak
 	optdepends = libpulse: pacat player
 	optdepends = libnotify: desktop notifications
 	optdepends = python-ftfy: more thorough repair of broken Unicode
-	source = clipspeak::git+https://github.com/WyattFoster2023/clipspeak.git#tag=v0.1.0
+	source = clipspeak::git+https://github.com/WyattFoster2023/clipspeak.git#tag=v0.1.1
 	sha256sums = SKIP
 
 pkgname = clipspeak

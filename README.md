@@ -22,7 +22,7 @@ Bound to a hotkey: press once to read the clipboard, press again to stop.
 ```
 clipspeak                       # read the clipboard (stops anything already playing)
 clipspeak --toggle              # same, but stop instead if already playing (for the hotkey)
-clipspeak -p                    # read the primary selection (highlighted text)
+clipspeak -p                    # read the highlighted text (primary selection); does nothing if none
 clipspeak -v bm_george -s 1.2   # another voice, faster
 clipspeak -t "some text"        # read text given on the command line
 clipspeak -f article.txt        # read a file; -f - reads stdin

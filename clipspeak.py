@@ -32,7 +32,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import NoReturn
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 PROG = "clipspeak"
 RATE = 24000  # Kokoro outputs 24 kHz mono s16le
@@ -850,10 +850,12 @@ def cmd_speak(args: argparse.Namespace) -> int:
     if args.toggle and stop_running():
         notify("clipspeak", "Stopped", ms=1200)
         return 0
+    raw, source = get_text(args)
+    if args.primary and not raw.strip():
+        return 0  # nothing highlighted: do nothing, and leave any current playback alone
     if not args.print_only:
         stop_running()
 
-    raw, source = get_text(args)
     copts = CleanOptions.from_dict(cfg.get("clean") or {})
     if args.no_clean:
         copts.enabled = False
@@ -876,6 +878,8 @@ def cmd_speak(args: argparse.Namespace) -> int:
         if args.print_only:
             return 0
     if not text:
+        if args.primary:
+            return 0
         die(f"nothing to read in the {source}")
 
     norm = (cfg.setdefault("server", {}).setdefault("normalization_options", {}))

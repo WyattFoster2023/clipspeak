@@ -1,6 +1,6 @@
 # Maintainer: Wyatt Foster <wyattfosteredu@gmail.com>
 pkgname=clipspeak
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Clean clipboard text and read it aloud through an OpenAI-compatible TTS server (Kokoro-FastAPI)'
 arch=('any')
